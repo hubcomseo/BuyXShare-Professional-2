@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Roboto Condensed", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Backgrounds */
+  --color-bg-base: #F6F7FB;
+  --color-bg-soft: #F1F5F9;
+  
+  /* Surfaces */
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-soft: #F1F5F9;
+  --color-overlay: rgba(15, 23, 42, 0.48);
+  
+  /* Borders */
+  --color-border-subtle: #E2E8F0;
+  --color-border-default: #CBD5E1;
+  --color-border-strong: #94A3B8;
+  
+  /* Typography */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+  --color-text-disabled: #94A3B8;
+  --color-text-inverse: #FFFFFF;
+  
+  /* Role Colors */
+  /* Customer Role (Professional Blue Trust) */
+  --color-customer-primary: #2563EB;
+  --color-customer-strong: #1D4ED8;
+  --color-customer-soft: #EFF6FF;
+  --color-customer-subtle: #F8FAFC;
+  --color-customer-text: #1E40AF;
+  --color-customer-border: #DBEAFE;
+
+  /* Partner Role (Cyber Emerald Performance) */
+  --color-partner-primary: #10B981;
+  --color-partner-strong: #059669;
+  --color-partner-soft: #ECFDF5;
+  --color-partner-subtle: #F0FDFA;
+  --color-partner-text: #065F46;
+  --color-partner-border: #6EE7B7;
+
+  /* Ecommerce Action Colors */
+  /* Buy / Conversion */
+  --color-buy-primary: #00B879;
+  --color-buy-strong: #059669;
+  --color-buy-soft: #D1FAE5;
+  --color-buy-text: #FFFFFF;
+
+  /* Sale / Deal */
+  --color-sale-primary: #EF4444;
+  --color-sale-strong: #DC2626;
+  --color-sale-soft: #FEF2F2;
+  --color-sale-text: #DC2626;
+
+  /* Reward */
+  --color-reward-primary: #F59E0B;
+  --color-reward-strong: #D97706;
+  --color-reward-soft: #FEF3C7;
+  --color-reward-text: #B45309;
+  
+  /* Semantic */
+  --color-success: #10B981;
+  --color-success-soft: #D1FAE5;
+  --color-warning: #F59E0B;
+  --color-warning-soft: #FEF3C7;
+  --color-error: #EF4444;
+  --color-error-soft: #FEF2F2;
+  --color-info: #2563EB;
+  --color-info-soft: #DBEAFE;
+
+  /* Domain Tokens */
+  --color-payment-paid: #10B981;
+  --color-payment-pending: #F59E0B;
+  --color-payment-failed: #EF4444;
+
+  --color-order-processing: #2563EB;
+  --color-order-shipped: #1D4ED8;
+  --color-order-completed: #10B981;
+  --color-order-cancelled: #EF4444;
+
+  --color-commission-pending: #F59E0B;
+  --color-commission-confirmed: #00B879;
+  --color-commission-paid: #10B981;
+  --color-commission-cancelled: #94A3B8;
+
+  /* Legacy mappings & Role-aware Primary */
+  --color-primary: var(--color-customer-primary);
+  --color-primary-strong: var(--color-customer-strong);
+  --color-primary-soft: var(--color-customer-soft);
+  --color-accent: var(--color-partner-primary);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+
+  @keyframes scan {
+    0%, 100% { top: 0; }
+    50% { top: 100%; }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+[data-mode="partner"] {
+  --color-primary: var(--color-partner-primary);
+  --color-primary-strong: var(--color-partner-strong);
+  --color-primary-soft: var(--color-partner-soft);
+  --color-bg-base: #F8FAFC; /* Slightly different gray for technical feel */
+}
+
+@utility animate-scan {
+  animation: scan 2s linear infinite;
+}
+@utility animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+@utility customer-theme-gradient {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, rgba(246, 247, 251, 0) 100%);
+}
+
+@utility partner-theme-gradient {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-bg-base text-text-primary;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom scrollbar for mobile feel */
+::-webkit-scrollbar {
+  display: none;
+}
+
+.glass {
+  @apply bg-surface/80 backdrop-blur-md border border-border-subtle shadow-sm;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-lg hover:shadow-black/5 hover:-translate-y-0.5;
+}
